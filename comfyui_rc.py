@@ -46,7 +46,8 @@ def torch_save_to_bytes(obj):
 
 def torch_load_from_bytes(text: bytes):
     with BytesIO(text) as f:
-        return torch.load(f)
+        # weights_only=True: refuse pickled code, accept only tensors
+        return torch.load(f, weights_only=True)
 
 
 def torch_save_to_blob(obj):

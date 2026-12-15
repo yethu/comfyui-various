@@ -1,7 +1,6 @@
 import glob
 import json
 import os
-import subprocess
 from pathlib import Path
 
 import numpy as np
@@ -161,17 +160,9 @@ class _:
             )
             ui_results.append(ui)
 
-        if render_video_fps > 0:
-            subprocess.run(
-                [
-                    "python",
-                    R"D:\Programming\bin\render-img-sequence.py",
-                    "-i",
-                    str(output_dir),
-                    "-r",
-                    str(render_video_fps),
-                ]
-            )
+        # Removed: render_video_fps > 0 used to run the original author's
+        # personal script at D:\Programming\bin\render-img-sequence.py.
+        # render_video_fps is now ignored.
 
         return {"ui": {"images": ui_results}}
 
